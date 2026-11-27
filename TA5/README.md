@@ -5,7 +5,7 @@ This repository contains the required output for TA5. The project demonstrates s
 ## Files
 - `TA5_Calingasan.py` - Python script that analyzes 10 sentences using TextBlob
 - `TA5_Calingasan(challenge).py` - Python script that counts happy and sad words
-- `Laboratory Activity 5.pdf` - The laboratory activity file.
+- `dataset/` - positive and negative word lists with dataset documentation
 - `README.md` - project overview
 
 ## Description
@@ -29,36 +29,55 @@ The programs include:
 - Repeated-word counting
 - Blank-input validation
 
+## Folder Structure
+```text
+TA5/
+├── README.md
+├── TA5_Calingasan.py
+├── TA5_Calingasan(challenge).py
+└── dataset/
+    ├── README.md
+    ├── positive-words.txt
+    └── negative-words.txt
+```
+
 ## How to Run
-1. Open a terminal in the project folder.
-2. Install TextBlob:
+1. Download or clone the repository.
+2. Open a terminal in the project folder.
+3. Install TextBlob:
    ```bash
    python -m pip install textblob
    ```
-3. Run the main activity:
+4. Run the main activity:
    ```bash
    python TA5_Calingasan.py
    ```
-4. Enter 10 sentences to view their classifications and the summary.
-5. Run the challenge:
+5. Enter 10 sentences to view their classifications and the summary.
+6. Run the challenge:
    ```bash
    python "TA5_Calingasan(challenge).py"
    ```
-6. Enter a sentence to view the happy-word count, sad-word count, and final tone.
+7. Enter a sentence to view the happy-word count, sad-word count, and final tone.
 
-### Challenge Dataset Setup
-The challenge requires a `data` folder beside the Python script containing:
-- `positive-words.txt`
-- `negative-words.txt`
+### Dataset Path
+Keep the `dataset` folder beside the Python scripts. The challenge script should use this path:
 
-These dataset files are not shown in the current repository listing. Add them before running the challenge.
+```python
+DATA = Path(__file__).resolve().parent / "dataset"
+```
 
 ## Dataset
 The challenge uses the **Hu and Liu Opinion Lexicon**, containing separate positive and negative word lists. These lists represent happy and sad words for this activity.
 
+- `dataset/positive-words.txt` - 2,006 positive words
+- `dataset/negative-words.txt` - 4,783 negative words
+
 Source: [Bing Liu's Opinion Lexicon](https://www.cs.uic.edu/~liub/FBS/sentiment-analysis.html#datasets)
 
-The word-counting approach does not interpret context, negation, or sarcasm.
+See [dataset documentation](dataset/README.md) for attribution and license information.
+
+## Limitations
+The challenge uses simple word counting and does not interpret context, negation, or sarcasm. For example, “not happy” still contains one positive word.
 
 ## Author
 Dwayne Giusseppe P. Calingasan
